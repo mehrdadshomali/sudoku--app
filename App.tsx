@@ -1,20 +1,31 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+/**
+ * =============================================================================
+ * UYGULAMA GİRİŞ NOKTASI (APP.TSX)
+ * =============================================================================
+ * React Native uygulamasının ana giriş dosyası.
+ * 
+ * Yapı:
+ * - SafeAreaProvider: Güvenli alan yönetimi (notch, home indicator)
+ * - GameScreen: Ana oyun ekranı
+ * 
+ * Not: Zustand store'ları otomatik olarak bileşenler içinde kullanılır,
+ * ayrı bir Provider sarmalayıcısına gerek yoktur.
+ */
 
+import React from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { GameScreen } from './src/screens';
+
+/**
+ * Ana uygulama bileşeni
+ * Tüm uygulamayı SafeAreaProvider ile sarar
+ */
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    // SafeAreaProvider: iOS notch ve Android status bar için güvenli alan sağlar
+    <SafeAreaProvider>
+      {/* Ana oyun ekranı */}
+      <GameScreen />
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
